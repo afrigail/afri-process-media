@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אפרת | UGC Creator — @afrigail</title>
+<meta name="description" content="סרטוני UGC אנכיים למותגים: טיפוח, מטבח, בית ואפליקציות. מצולמים בבית אמיתי, עם תסריט, עריכה וכתוביות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Assistant:wght@300;400;600&family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   כתב יד: אם יש לך את קובץ הפונט של Rinat Zigdon (מספר המותג),
+   שימי אותו ב- fonts/RinatZigdon.woff2 והוא יחליף אוטומטית את Amatic SC.
+   ============================================================ */
+@font-face {
+  font-family: 'RinatZigdon';
+  src: url('fonts/RinatZigdon.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* ============================================================
+   פלטה — מבוססת על "ספר מותג — @afrigail":
+   קרם / בז' / טרקוטה / ירוק מרווה, בגוונים רכים. בלי ניאון ובלי ורוד בייבי.
+   כל הצבעים כאן — להחלפה קלה.
+   ============================================================ */
+:root {
+  /* בסיס */
+  --cream:        #FBF6EE;
+  --linen:        #F4ECDF;
+  --beige:        #E9DCC8;
+  --sand:         #D8C3A5;
+
+  /* טרקוטה */
+  --terracotta-mist: #F5E1D6;
+  --terracotta-soft: #E9B8A2;
+  --terracotta:      #C7765A;
+  --terracotta-deep: #A65B41;
+
+  /* מרווה */
+  --sage-mist: #E4EBDF;
+  --sage-soft: #C3D3BD;
+  --sage:      #93AD8E;
+  --sage-deep: #5E7A59;
+
+  /* חמים משלימים */
+  --butter:      #F3E4B9;
+  --butter-deep: #DDBE6E;
+  --clay-rose:   #E8CFC4;
+
+  /* טקסט */
+  --cocoa: #5A4636;
+  --ink:   #2E241C;
+  --muted: #8C7A6B;
+
+  --hand: 'RinatZigdon', 'Amatic SC', cursive;
+  --display: 'Heebo', sans-serif;
+  --body: 'Assistant', 'Heebo', sans-serif;
+
+  --radius: 22px;
+  --shadow: 0 10px 30px -12px rgba(90, 70, 54, .28);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  font-family: var(--body);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+::selection { background: var(--terracotta-soft); }
+
+.wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+
+/* grain */
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- handwriting helpers ---------- */
+.hand { font-family: var(--hand); font-weight: 700; letter-spacing: .01em; line-height: 1.05; }
+.scribble { position: relative; display: inline-block; white-space: nowrap; }
+.scribble svg { position: absolute; inset-inline: -4%; bottom: -.28em; width: 108%; height: .5em; overflow: visible; }
+.scribble path { fill: none; stroke: var(--terracotta); stroke-width: 5; stroke-linecap: round;
+  stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 1.1s cubic-bezier(.6,.1,.2,1) .35s; }
+.in .scribble path, .scribble.in path { stroke-dashoffset: 0; }
+.circled { position: relative; display: inline-block; }
+.circled svg { position: absolute; inset: -22% -10%; width: 120%; height: 144%; overflow: visible; pointer-events: none; }
+.circled path { fill: none; stroke: var(--sage-deep); stroke-width: 2.5; stroke-linecap: round;
+  stroke-dasharray: 700; stroke-dashoffset: 700; transition: stroke-dashoffset 1.4s ease .5s; }
+.in .circled path { stroke-dashoffset: 0; }
+
+/* ---------- reveal ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal[data-delay="1"] { transition-delay: .1s; }
+.reveal[data-delay="2"] { transition-delay: .2s; }
+.reveal[data-delay="3"] { transition-delay: .3s; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--cream) 82%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent; transition: border-color .3s;
+}
+.nav.scrolled { border-color: var(--beige); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { font-family: var(--hand); font-size: 38px; font-weight: 700; color: var(--terracotta-deep); line-height: 1; }
+.logo span { color: var(--sage-deep); }
+.nav-links { display: flex; gap: 30px; font-family: var(--display); font-size: 15px; font-weight: 500; color: var(--cocoa); }
+.nav-links a { position: relative; }
+.nav-links a::after { content: ''; position: absolute; inset-inline: 0; bottom: -4px; height: 2px; background: var(--terracotta);
+  transform: scaleX(0); transform-origin: right; transition: transform .3s; border-radius: 2px; }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--display); font-weight: 700; font-size: 16px;
+  padding: 14px 28px; border-radius: 999px;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--terracotta); color: var(--cream); box-shadow: 0 8px 20px -8px var(--terracotta); }
+.btn-primary:hover { background: var(--terracotta-deep); transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--sand); }
+.btn-ghost:hover { border-color: var(--cocoa); }
+.btn-sm { padding: 10px 20px; font-size: 14px; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; padding: 70px 0 110px; }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+.blob { position: absolute; border-radius: 50%; filter: blur(2px); z-index: -1; }
+.blob.b1 { width: 420px; height: 420px; background: var(--sage-mist); top: 20px; left: -120px; }
+.blob.b2 { width: 260px; height: 260px; background: var(--terracotta-mist); bottom: 30px; right: 38%; }
+.blob.b3 { width: 140px; height: 140px; background: var(--butter); top: 90px; right: -40px; opacity: .7; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; background: var(--linen); border: 1px solid var(--beige);
+  padding: 7px 16px; border-radius: 999px; font-family: var(--display); font-size: 13px; font-weight: 500; color: var(--cocoa); margin-bottom: 26px; }
+.eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); box-shadow: 0 0 0 4px var(--sage-mist); animation: pulse 2s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px transparent; } }
+
+.hero h1 { font-family: var(--display); font-weight: 900; font-size: clamp(42px, 6vw, 76px); line-height: 1.04; letter-spacing: -.02em; color: var(--ink); }
+.hero h1 .soft { color: var(--terracotta); }
+.hero .lead { font-size: 20px; color: var(--cocoa); margin: 26px 0 34px; max-width: 520px; font-weight: 400; }
+.hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.hero-note { margin-top: 40px; display: flex; align-items: center; gap: 12px; color: var(--sage-deep); font-size: 30px; transform: rotate(-2deg); }
+.hero-note svg { width: 70px; flex: none; }
+
+/* phone */
+.phone-stage { position: relative; display: flex; justify-content: center; }
+.phone {
+  position: relative; width: 290px; aspect-ratio: 9/19; border-radius: 44px; background: var(--ink);
+  padding: 11px; box-shadow: 0 40px 70px -30px rgba(46,36,28,.55); transform: rotate(3deg); transition: transform .6s;
+}
+.phone:hover { transform: rotate(0) translateY(-6px); }
+.phone-screen { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: var(--beige); }
+.phone-notch { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 88px; height: 24px; border-radius: 20px; background: var(--ink); z-index: 5; }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity .8s; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; }
+.slide.active { opacity: 1; }
+.slide video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slide .ph-label { position: relative; z-index: 2; margin-left: 48px; }
+.ph-label .tag { display: inline-block; background: rgba(251,246,238,.9); color: var(--ink); font-family: var(--display); font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; margin-bottom: 8px; }
+.ph-label .cap { font-family: var(--display); font-weight: 700; font-size: 17px; color: var(--cream); background: rgba(46,36,28,.82); padding: 5px 12px; border-radius: 6px; display: inline; line-height: 1.75; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ph-progress { position: absolute; top: 44px; inset-inline: 16px; display: flex; gap: 5px; z-index: 4; }
+.ph-progress i { flex: 1; height: 3px; background: rgba(251,246,238,.4); border-radius: 3px; overflow: hidden; }
+.ph-progress i b { display: block; height: 100%; width: 0; background: var(--cream); }
+.ph-progress i.done b { width: 100%; }
+.ph-progress i.run b { animation: fill 3.6s linear forwards; }
+@keyframes fill { to { width: 100%; } }
+.ph-side { position: absolute; left: 14px; bottom: 120px; z-index: 4; display: flex; flex-direction: column; gap: 16px; }
+.ph-side span { width: 34px; height: 34px; border-radius: 50%; background: rgba(251,246,238,.25); backdrop-filter: blur(4px); display: grid; place-items: center; color: var(--cream); font-size: 15px; }
+
+.sticky-note {
+  position: absolute; background: var(--butter); padding: 14px 18px 16px; width: 170px; box-shadow: var(--shadow);
+  font-family: var(--hand); font-size: 26px; line-height: 1.05; color: var(--cocoa); z-index: 3;
+}
+.sticky-note::before { content: ''; position: absolute; top: -10px; left: 50%; width: 64px; height: 20px; transform: translateX(-50%) rotate(-3deg); background: rgba(195,211,189,.75); }
+.sticky-note.n1 { top: 40px; right: -30px; transform: rotate(6deg); }
+.sticky-note.n2 { bottom: 50px; left: -40px; transform: rotate(-5deg); background: var(--terracotta-mist); }
+.sticky-note.n2::before { background: rgba(243,228,185,.85); }
+
+/* ---------- marquee ---------- */
+.marquee { background: var(--sage-deep); color: var(--cream); padding: 16px 0; overflow: hidden; transform: rotate(-1.2deg); margin: 0 -20px; }
+.marquee-track { display: flex; gap: 46px; width: max-content; animation: marquee 32s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee span { font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: .04em; display: flex; align-items: center; gap: 46px; white-space: nowrap; }
+.marquee span::after { content: '✿'; color: var(--butter); font-size: 15px; }
+.marquee .h { font-family: var(--hand); font-size: 30px; font-weight: 700; color: var(--butter); letter-spacing: 0; }
+@keyframes marquee { to { transform: translateX(50%); } }
+
+/* ---------- sections ---------- */
+section { padding: 110px 0; position: relative; }
+.sec-head { margin-bottom: 52px; max-width: 640px; }
+.sec-kicker { font-family: var(--hand); font-size: 34px; color: var(--terracotta); display: block; margin-bottom: 4px; transform: rotate(-1.5deg); transform-origin: right; }
+.sec-title { font-family: var(--display); font-weight: 900; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.08; letter-spacing: -.015em; }
+.sec-sub { color: var(--cocoa); font-size: 18px; margin-top: 16px; }
+
+/* ---------- portfolio ---------- */
+#work { background: var(--linen); border-radius: 48px 48px 0 0; margin-top: 70px; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+.chip { padding: 9px 20px; border-radius: 999px; background: var(--cream); border: 1.5px solid var(--beige); font-family: var(--display); font-size: 14px; font-weight: 500; color: var(--cocoa); transition: all .25s; }
+.chip:hover { border-color: var(--sand); }
+.chip.active { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.chip .count { opacity: .6; margin-inline-start: 4px; font-size: 12px; }
+
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.card { position: relative; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .4s; }
+.card.hide { display: none; }
+.card:nth-child(odd) { transform: translateY(26px); }
+.card:hover { transform: translateY(-6px) rotate(-.6deg); }
+.card:nth-child(odd):hover { transform: translateY(18px) rotate(.6deg); }
+.card-media { position: relative; aspect-ratio: 9/16; border-radius: var(--radius); overflow: hidden; cursor: pointer; box-shadow: var(--shadow); }
+.card-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s; }
+.card-media.playing video { opacity: 1; }
+.card-poster { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; }
+.card-poster .emoji { font-size: 56px; align-self: center; margin-top: 30%; filter: drop-shadow(0 8px 10px rgba(0,0,0,.08)); transition: transform .4s; }
+.card:hover .card-poster .emoji { transform: scale(1.1) rotate(-6deg); }
+.card-poster .hook { font-family: var(--display); font-weight: 700; font-size: 15px; line-height: 1.35; color: var(--ink); background: rgba(251,246,238,.88); padding: 10px 12px; border-radius: 12px; }
+.play { position: absolute; top: 14px; left: 14px; width: 42px; height: 42px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; box-shadow: 0 6px 14px -6px rgba(0,0,0,.3); z-index: 2; transition: transform .25s; }
+.card:hover .play { transform: scale(1.1); }
+.play svg { width: 14px; margin-left: -2px; }
+.fmt { position: absolute; top: 16px; right: 14px; font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: .06em; background: var(--ink); color: var(--cream); padding: 4px 10px; border-radius: 999px; z-index: 2; }
+.card-meta { padding: 16px 4px 0; }
+.card-meta .cat { font-size: 13px; color: var(--muted); font-weight: 600; }
+.card-meta h3 { font-family: var(--display); font-size: 18px; font-weight: 700; line-height: 1.3; margin-top: 2px; }
+.card-meta .hand-note { font-size: 24px; color: var(--sage-deep); margin-top: 4px; transform: rotate(-1.5deg); transform-origin: right; }
+.bg-terracotta { background: linear-gradient(160deg, var(--terracotta-mist), var(--terracotta-soft)); }
+.bg-sage { background: linear-gradient(160deg, var(--sage-mist), var(--sage-soft)); }
+.bg-butter { background: linear-gradient(160deg, #FBF2D9, var(--butter)); }
+.bg-clay { background: linear-gradient(160deg, var(--linen), var(--clay-rose)); }
+.disclaimer { margin-top: 70px; font-size: 14px; color: var(--muted); text-align: center; }
+
+/* ---------- what you get ---------- */
+.get-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.get {
+  background: var(--cream); border: 1.5px solid var(--beige); border-radius: var(--radius); padding: 30px 28px;
+  position: relative; overflow: hidden; transition: border-color .3s, transform .3s;
+}
+.get:hover { border-color: var(--sand); transform: translateY(-4px); }
+.get .ico { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; margin-bottom: 20px; }
+.get h3 { font-family: var(--display); font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.get p { color: var(--cocoa); font-size: 16px; }
+.get .hand { position: absolute; bottom: 14px; left: 20px; font-size: 22px; color: var(--terracotta); opacity: 0; transform: translateY(8px) rotate(-4deg); transition: all .35s; }
+.get:hover .hand { opacity: 1; transform: translateY(0) rotate(-4deg); }
+
+/* ---------- hooks demo ---------- */
+#hooks { background: var(--ink); color: var(--cream); border-radius: 48px; margin: 0 16px; }
+#hooks .sec-title { color: var(--cream); }
+#hooks .sec-sub { color: var(--sand); }
+#hooks .sec-kicker { color: var(--butter); }
+.hooks-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: center; }
+.hook-tabs { display: flex; flex-direction: column; gap: 10px; }
+.hook-tab { text-align: right; padding: 18px 22px; border-radius: 18px; border: 1.5px solid rgba(216,195,165,.25); transition: all .3s; display: flex; gap: 14px; align-items: center; }
+.hook-tab:hover { border-color: rgba(216,195,165,.6); }
+.hook-tab.active { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.hook-tab .n { font-family: var(--hand); font-size: 34px; color: var(--terracotta-soft); width: 34px; text-align: center; }
+.hook-tab.active .n { color: var(--terracotta); }
+.hook-tab b { font-family: var(--display); font-size: 17px; display: block; }
+.hook-tab small { font-size: 14px; opacity: .7; }
+.hook-screen { position: relative; aspect-ratio: 4/5; border-radius: 30px; background: linear-gradient(170deg, #5b4a3c, #2E241C); overflow: hidden; display: flex; align-items: flex-end; padding: 34px; max-width: 440px; margin-inline: auto; width: 100%; }
+.hook-screen::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 70% 30%, rgba(233,184,162,.35), transparent 55%), radial-gradient(circle at 20% 70%, rgba(147,173,142,.3), transparent 50%); }
+.hook-screen .sec-label { position: absolute; top: 26px; right: 28px; font-family: var(--display); font-size: 12px; letter-spacing: .1em; color: var(--sand); }
+.hook-line { position: relative; font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1.6; }
+.hook-line span { background: rgba(46,36,28,.85); padding: 4px 12px; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hook-line.accent span { background: var(--sage-soft); color: var(--ink); }
+.caret { display: inline-block; width: 3px; height: 1em; background: var(--butter); vertical-align: -3px; margin-inline-start: 3px; animation: blink .9s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hook-why { position: absolute; top: 60px; left: 26px; font-family: var(--hand); font-size: 26px; color: var(--butter); max-width: 190px; transform: rotate(-4deg); line-height: 1.05; opacity: 0; transition: opacity .5s .3s; }
+.hook-why.show { opacity: 1; }
+
+/* ---------- process ---------- */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+.steps-line { position: absolute; top: 44px; inset-inline: 12%; height: 30px; z-index: 0; }
+.steps-line path { fill: none; stroke: var(--sand); stroke-width: 2.5; stroke-dasharray: 8 9; stroke-linecap: round; }
+.step { position: relative; z-index: 1; text-align: center; padding: 0 16px; }
+.step .num { width: 88px; height: 88px; margin: 0 auto 20px; border-radius: 50%; display: grid; place-items: center; font-family: var(--hand); font-size: 50px; font-weight: 700; color: var(--ink); transition: transform .4s; }
+.step:hover .num { transform: rotate(-10deg) scale(1.06); }
+.step h3 { font-family: var(--display); font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+.step p { color: var(--cocoa); font-size: 15px; }
+
+/* ---------- brief builder ---------- */
+#brief { background: var(--sage-mist); border-radius: 48px; margin: 0 16px; }
+.brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.q { margin-bottom: 28px; }
+.q label.ql { display: block; font-family: var(--display); font-weight: 700; font-size: 16px; margin-bottom: 12px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { padding: 10px 18px; border-radius: 999px; background: var(--cream); border: 1.5px solid transparent; font-size: 15px; font-weight: 600; color: var(--cocoa); transition: all .2s; }
+.opt:hover { border-color: var(--sage); }
+.opt.on { background: var(--sage-deep); color: var(--cream); }
+.stepper { display: inline-flex; align-items: center; background: var(--cream); border-radius: 999px; padding: 5px; gap: 6px; }
+.stepper button { width: 40px; height: 40px; border-radius: 50%; font-size: 20px; font-weight: 700; color: var(--sage-deep); transition: background .2s; }
+.stepper button:hover { background: var(--sage-mist); }
+.stepper output { min-width: 44px; text-align: center; font-family: var(--hand); font-size: 36px; font-weight: 700; line-height: 1; }
+.brief-input { width: 100%; padding: 14px 18px; border-radius: 16px; border: 1.5px solid transparent; background: var(--cream); font: inherit; font-size: 16px; color: var(--ink); outline: none; transition: border-color .2s; }
+.brief-input:focus { border-color: var(--sage); }
+.letter {
+  position: sticky; top: 100px; background: var(--cream); border-radius: 6px; padding: 38px 34px 30px; box-shadow: var(--shadow);
+  transform: rotate(1.2deg);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 37px, var(--beige) 37px 38px);
+  background-position: 0 92px;
+}
+.letter::before { content: ''; position: absolute; top: -12px; right: 40px; width: 90px; height: 24px; background: rgba(233,184,162,.7); transform: rotate(4deg); }
+.letter .to { font-family: var(--hand); font-size: 30px; color: var(--terracotta-deep); margin-bottom: 14px; }
+.letter .msg { font-family: var(--hand); font-size: 27px; line-height: 38px; color: var(--ink); min-height: 230px; white-space: pre-wrap; }
+.letter .msg em { font-style: normal; color: var(--sage-deep); border-bottom: 2px dotted var(--sage); }
+.letter .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.toast { position: fixed; bottom: 26px; left: 50%; transform: translate(-50%, 20px); background: var(--ink); color: var(--cream); padding: 12px 24px; border-radius: 999px; font-family: var(--display); font-size: 14px; opacity: 0; transition: all .3s; z-index: 200; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- faq ---------- */
+.faq { max-width: 780px; }
+.faq-item { border-bottom: 1.5px solid var(--beige); }
+.faq-q { width: 100%; text-align: right; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; font-family: var(--display); font-weight: 700; font-size: 19px; }
+.faq-q .pm { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--terracotta-mist); display: grid; place-items: center; transition: transform .35s, background .3s; color: var(--terracotta-deep); font-size: 20px; }
+.faq-item.open .pm { transform: rotate(45deg); background: var(--terracotta-soft); }
+.faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
+.faq-a > div { overflow: hidden; }
+.faq-a p { color: var(--cocoa); font-size: 17px; padding-bottom: 24px; max-width: 660px; }
+.faq-item.open .faq-a { grid-template-rows: 1fr; }
+
+/* ---------- footer cta ---------- */
+.final { text-align: center; padding: 130px 0 70px; }
+.final h2 { font-family: var(--display); font-weight: 900; font-size: clamp(40px, 6vw, 72px); line-height: 1.05; letter-spacing: -.02em; }
+.final .hand-big { font-size: clamp(40px, 5vw, 62px); color: var(--terracotta); display: block; transform: rotate(-2deg); margin-bottom: 8px; }
+.final p { color: var(--cocoa); font-size: 19px; margin: 22px auto 36px; max-width: 520px; }
+.final .ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+footer { border-top: 1px solid var(--beige); padding: 28px 0; font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+footer .hand { font-size: 26px; color: var(--sage-deep); }
+
+/* ---------- modal ---------- */
+.modal { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; background: rgba(46,36,28,.72); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .3s; padding: 20px; }
+.modal.open { opacity: 1; pointer-events: auto; }
+.modal-box { position: relative; display: flex; gap: 30px; align-items: center; transform: scale(.94); transition: transform .35s; }
+.modal.open .modal-box { transform: none; }
+.modal-video { width: min(360px, 80vw); aspect-ratio: 9/16; border-radius: 26px; overflow: hidden; background: var(--beige); position: relative; }
+.modal-video video { width: 100%; height: 100%; object-fit: cover; }
+.modal-video .placeholder { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 30px; font-family: var(--hand); font-size: 30px; color: var(--cocoa); line-height: 1.1; }
+.modal-info { color: var(--cream); max-width: 300px; }
+.modal-info .cat { color: var(--sand); font-size: 14px; }
+.modal-info h3 { font-family: var(--display); font-size: 26px; font-weight: 700; margin: 4px 0 14px; line-height: 1.2; }
+.modal-info ul { list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--beige); font-size: 15px; }
+.modal-info li::before { content: '✓'; color: var(--sage-soft); margin-inline-end: 8px; font-weight: 700; }
+.modal-close { position: absolute; top: -14px; left: -14px; width: 44px; height: 44px; border-radius: 50%; background: var(--cream); color: var(--ink); font-size: 22px; display: grid; place-items: center; z-index: 2; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px) {
+  .hero .wrap, .hooks-wrap, .brief-grid { grid-template-columns: 1fr; }
+  .phone-stage { margin-top: 30px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .get-grid { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; row-gap: 44px; }
+  .steps-line { display: none; }
+  .letter { position: relative; top: 0; }
+  .nav-links { display: none; }
+  .modal-box { flex-direction: column; }
+  .modal-info { text-align: center; }
+}
+@media (max-width: 560px) {
+  section { padding: 80px 0; }
+  .get-grid { grid-template-columns: 1fr; }
+  .grid { gap: 14px; }
+  .card-meta h3 { font-size: 15px; }
+  .sticky-note { width: 140px; font-size: 22px; }
+  .sticky-note.n1 { right: -6px; }
+  .sticky-note.n2 { left: -6px; }
+  #hooks, #brief { margin: 0 8px; border-radius: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">afri<span>gail</span></a>
+    <div class="nav-links">
+      <a href="#work">סרטונים</a>
+      <a href="#get">מה מקבלים</a>
+      <a href="#process">איך עובדים</a>
+      <a href="#faq">שאלות</a>
+    </div>
+    <a href="#brief" class="btn btn-primary btn-sm">בואו נדבר</a>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <div class="reveal in">
+      <div class="eyebrow"><span class="dot"></span> פתוחה לשיתופי פעולה · UGC Creator</div>
+      <h1>
+        סרטונים שנראים<br>
+        כמו <span class="scribble in"><span class="soft">החיים</span><svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M4 14 C 40 4, 80 18, 120 9 S 180 6, 196 12"/></svg></span>,<br>
+        כי צולמו בתוכם.
+      </h1>
+      <p class="lead">אני אפרת. כותבת תסריט, מצלמת בבית אמיתי ועורכת סרטון אנכי שמוכן לפרסום או לקמפיין. בלי סטודיו, בלי פוזות.</p>
+      <div class="ctas">
+        <a href="#work" class="btn btn-primary">לראות סרטונים
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#brief" class="btn btn-ghost">לשלוח בריף</a>
+      </div>
+      <div class="hero-note hand">
+        <svg viewBox="0 0 80 50" fill="none"><path d="M76 8 C 60 2, 30 6, 18 30 M18 30 l-6 -12 M18 30 l12 -4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        הסלון שלי, לא סט צילום
+      </div>
+    </div>
+
+    <div class="phone-stage reveal in" data-delay="2">
+      <div class="sticky-note n1">שתי פתיחות לכל סרטון ✌️</div>
+      <div class="phone" id="phone">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="ph-progress" id="phProgress"></div>
+          <div class="ph-side"><span>♡</span><span>💬</span><span>↗</span></div>
+          <!-- סרטון אמיתי: להוסיף <video src="videos/hair.mp4" muted loop playsinline autoplay></video> בתוך כל slide -->
+          <div class="slide bg-terracotta active">
+            <div class="ph-label"><span class="tag">טיפוח שיער</span><br><span class="cap">חודש עם אותם מוצרים. ככה זה נראה היום.</span></div>
+          </div>
+          <div class="slide bg-sage">
+            <div class="ph-label"><span class="tag">מטבח</span><br><span class="cap">סלט קצוץ לארבעה, בפחות מדקה.</span></div>
+          </div>
+          <div class="slide bg-butter">
+            <div class="ph-label"><span class="tag">שינה ובוקר</span><br><span class="cap">כבר שבועיים אני לא מתעוררת לשעון מעורר.</span></div>
+          </div>
+          <div class="slide bg-clay">
+            <div class="ph-label"><span class="tag">אפליקציה</span><br><span class="cap">ככה אני עוקבת אחרי האימונים שלי.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sticky-note n2">9:16, מוכן לרילס ולטיקטוק</div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== MARQUEE ===================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee">
+    <span>TALKING HEAD</span><span class="h">לפני / אחרי</span><span>UNBOXING</span><span class="h">יום בחיים</span><span>PRODUCT DEMO</span><span class="h">תהליך</span><span>REELS · TIKTOK · STORIES</span><span class="h">B-roll</span>
+  </div>
+</div>
+
+<!-- ===================== PORTFOLIO ===================== -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-kicker hand">מה צילמתי</span>
+      <h2 class="sec-title">ארבעה מוצרים, ארבעה סגנונות.</h2>
+      <p class="sec-sub">כל סרטון בנוי סביב שימוש אמיתי במוצר. מעבירים עכבר כדי לראות, לוחצים כדי לפתוח.</p>
+    </div>
+
+    <div class="filters reveal" id="filters">
+      <button class="chip active" data-f="all">הכל <span class="count"></span></button>
+      <button class="chip" data-f="beauty">טיפוח</button>
+      <button class="chip" data-f="kitchen">מטבח</button>
+      <button class="chip" data-f="home">בית ושינה</button>
+      <button class="chip" data-f="app">אפליקציות</button>
+    </div>
+
+    <div class="grid" id="grid">
+      <!-- להחליף data-video בנתיב לקובץ הסרטון הערוך -->
+      <article class="card reveal" data-cat="beauty" data-video="" data-title="מוצרי שיער: חודש של שימוש" data-catname="טיפוח שיער" data-points="Talking head + B-roll|שתי פתיחות לבחירה|כתוביות בפונט המותג">
+        <div class="card-media bg-terracotta">
+          <span class="fmt">TALKING HEAD</span>
+          <span class="play"><svg viewBox="0 0 12 14"><path d="M0 0 12 7 0 14z" fill="#2E241C"/></svg></span>
+          <video muted loop playsinline preload="none"></video>
+          <div class="card-poster"><span class="emoji">🧴</span><span class="hook">"חודש עם אותם מוצרים. ככה זה נראה היום."</span></div>
+        </div>
+        <div class="card-meta"><span class="cat">טיפוח שיער</span><h3>מוצרי שיער: חודש של שימוש</h3><div class="hand-note hand">שיער אמיתי, אור של בוקר</div></div>
+      </article>
+
+      <article class="card reveal" data-delay="1" data-cat="kitchen" data-video="" data-title="קוצץ סלט: לפני ואחרי" data-catname="מטבח" data-points="הדגמת מוצר בזמן אמת|תקריבים של התוצאה|גרסה עם קריינות וגרסה בלי">
+        <div class="card-media bg-sage">
+          <span class="fmt">DEMO</span>
+          <span class="play"><svg viewBox="0 0 12 14"><path d="M0 0 12 7 0 14z" fill="#2E241C"/></svg></span>
+          <video muted loop playsinline preload="none"></video>
+          <div class="card-poster"><span class="emoji">🥗</span><span class="hook">"סלט קצוץ לארבעה, בפחות מדקה."</span></div>
+        </div>
+        <div class="card-meta"><span class="cat">מטבח</span><h3>קוצץ סלט: לפני ואחרי</h3><div class="hand-note hand">באמת מדדתי את הזמן</div></div>
+      </article>
+
+      <article class="card reveal" data-delay="2" data-cat="home" data-video="" data-title="שעון זריחה: ערב ובוקר" data-catname="בית ושינה" data-points="סט חדר שינה, צולם בערב ובבוקר|יום בחיים|B-roll אווירה">
+        <div class="card-media bg-butter">
+          <span class="fmt">DAY IN LIFE</span>
+          <span class="play"><svg viewBox="0 0 12 14"><path d="M0 0 12 7 0 14z" fill="#2E241C"/></svg></span>
+          <video muted loop playsinline preload="none"></video>
+          <div class="card-poster"><span class="emoji">🌅</span><span class="hook">"כבר שבועיים אני לא מתעוררת לשעון מעורר."</span></div>
+        </div>
+        <div class="card-meta"><span class="cat">בית ושינה</span><h3>שעון זריחה: ערב ובוקר</h3><div class="hand-note hand">צולם בשתי תאורות</div></div>
+      </article>
+
+      <article class="card reveal" data-delay="3" data-cat="app" data-video="" data-title="HEVY: מעקב אימונים" data-catname="אפליקציה" data-points="הקלטת מסך + צילום|שימוש אחד אמיתי, לא סיור במסכים|מתאים למודעה ממומנת">
+        <div class="card-media bg-clay">
+          <span class="fmt">APP</span>
+          <span class="play"><svg viewBox="0 0 12 14"><path d="M0 0 12 7 0 14z" fill="#2E241C"/></svg></span>
+          <video muted loop playsinline preload="none"></video>
+          <div class="card-poster"><span class="emoji">🏋️‍♀️</span><span class="hook">"ככה אני עוקבת אחרי האימונים שלי."</span></div>
+        </div>
+        <div class="card-meta"><span class="cat">אפליקציה</span><h3>HEVY: מעקב אימונים</h3><div class="hand-note hand">מוצר דיגיטלי, אותו יחס</div></div>
+      </article>
+    </div>
+
+    <p class="disclaimer">סרטוני הדוגמה בתיק צולמו ביוזמתי, לא בהזמנת המותגים.</p>
+  </div>
+</section>
+
+<!-- ===================== WHAT YOU GET ===================== -->
+<section id="get">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-kicker hand">בכל סרטון</span>
+      <h2 class="sec-title">מה מקבלים, <span class="circled">בלי אותיות קטנות<svg viewBox="0 0 300 80" preserveAspectRatio="none"><path d="M150 6 C 260 4, 296 30, 280 56 C 262 80, 60 82, 18 60 C -6 44, 20 10, 160 8"/></svg></span>.</h2>
+    </div>
+    <div class="get-grid">
+      <div class="get reveal"><div class="ico" style="background:var(--terracotta-mist)">✍️</div><h3>תסריט לפני צילום</h3><p>אני כותבת, את מאשרת. מצלמים רק אחרי שהכיוון סגור.</p><span class="hand">אין הפתעות</span></div>
+      <div class="get reveal" data-delay="1"><div class="ico" style="background:var(--sage-mist)">🎬</div><h3>שתי פתיחות, שני סיומים</h3><p>כדי שתוכלו לבדוק איזה הוק עובד יותר, בלי להזמין סרטון נוסף.</p><span class="hand">A/B מובנה</span></div>
+      <div class="get reveal" data-delay="2"><div class="ico" style="background:#FBF2D9">📱</div><h3>אנכי 9:16, מוכן לפלטפורמה</h3><p>מרווח לכתוביות ולממשק של אינסטגרם וטיקטוק, נבדק על מסך טלפון.</p><span class="hand">גם במסך קטן</span></div>
+      <div class="get reveal"><div class="ico" style="background:var(--clay-rose)">🎞️</div><h3>ערוך + חומרי גלם</h3><p>גרסה ערוכה עם כתוביות, וחומרי ה-B-roll לשימוש שלכם.</p><span class="hand">הכל בתיקייה אחת</span></div>
+      <div class="get reveal" data-delay="1"><div class="ico" style="background:var(--sage-mist)">🔊</div><h3>סאונד נקי</h3><p>קריינות מוקלטת בנפרד במקום שקט, ומוזיקה ברישיון מתאים לשימוש מסחרי.</p><span class="hand">לא מוזיקה מטיקטוק</span></div>
+      <div class="get reveal" data-delay="2"><div class="ico" style="background:var(--terracotta-mist)">🔁</div><h3>סבב תיקונים</h3><p>סבב תיקונים אחד כלול. תנאי שימוש וזכויות מוגדרים מראש.</p><span class="hand">סגור מההתחלה</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOOKS (interactive) ===================== -->
+<section id="hooks">
+  <div class="wrap">
+    <div class="hooks-wrap">
+      <div class="reveal">
+        <span class="sec-kicker hand">שלוש השניות הראשונות</span>
+        <h2 class="sec-title">ההוק הוא חצי מהעבודה.</h2>
+        <p class="sec-sub" style="margin-bottom:30px">מי שגוללת בפיד לא מכירה אותך. הפתיחה צריכה לעבוד בלי שום הקשר. ככה זה נראה על אותו מוצר:</p>
+        <div class="hook-tabs" id="hookTabs">
+          <button class="hook-tab active" data-i="0"><span class="n">1</span><span><b>מספר ספציפי</b><small>עובדה שאפשר לבדוק</small></span></button>
+          <button class="hook-tab" data-i="1"><span class="n">2</span><span><b>לפני ← אחרי</b><small>התוצאה כבר בפריים הראשון</small></span></button>
+          <button class="hook-tab" data-i="2"><span class="n">3</span><span><b>גילוי קטן</b><small>משהו שלא ציפיתי לו</small></span></button>
+          <button class="hook-tab" data-i="3"><span class="n">4</span><span><b>סיטואציה מוכרת</b><small>"רגע, זאת אני"</small></span></button>
+        </div>
+      </div>
+      <div class="reveal" data-delay="2">
+        <div class="hook-screen">
+          <span class="sec-label">00:00 — 00:03</span>
+          <div class="hook-why hand" id="hookWhy"></div>
+          <div class="hook-line" id="hookLine"><span></span><i class="caret"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROCESS ===================== -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-kicker hand">איך זה עובד</span>
+      <h2 class="sec-title">ארבעה שלבים, בלי בלגן.</h2>
+    </div>
+    <div class="steps">
+      <svg class="steps-line" viewBox="0 0 800 30" preserveAspectRatio="none"><path d="M0 15 C 100 0, 200 30, 300 15 S 500 0, 600 15 S 750 28, 800 12"/></svg>
+      <div class="step reveal"><div class="num" style="background:var(--terracotta-mist)">1</div><h3>בריף</h3><p>מוצר, קהל, מה חשוב להגיד ואיפה הסרטון ירוץ. לא חייב להיות מושלם.</p></div>
+      <div class="step reveal" data-delay="1"><div class="num" style="background:var(--sage-mist)">2</div><h3>תסריט ואישור</h3><p>תסריט עם שתי פתיחות. ממשיכים רק אחרי אישור.</p></div>
+      <div class="step reveal" data-delay="2"><div class="num" style="background:#FBF2D9">3</div><h3>צילום ועריכה</h3><p>צילום בדיקה, צילום, עריכה, כתוביות ובדיקת סאונד.</p></div>
+      <div class="step reveal" data-delay="3"><div class="num" style="background:var(--clay-rose)">4</div><h3>מסירה</h3><p>קבצים ערוכים וחומרי גלם, וסבב תיקונים אחד.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BRIEF BUILDER ===================== -->
+<section id="brief">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-kicker hand">שלושים שניות</span>
+      <h2 class="sec-title">בונים בריף ביחד.</h2>
+      <p class="sec-sub">בוחרים, וההודעה נכתבת לבד. אחר כך מעתיקים ושולחים.</p>
+    </div>
+    <div class="brief-grid">
+      <div class="reveal">
+        <div class="q">
+          <label class="ql">איזה מוצר?</label>
+          <div class="opts" data-key="product">
+            <button class="opt on">טיפוח ויופי</button><button class="opt">מטבח ובית</button><button class="opt">שינה ורווחה</button><button class="opt">אפליקציה / דיגיטלי</button><button class="opt">משהו אחר</button>
+          </div>
+        </div>
+        <div class="q">
+          <label class="ql">איזה סגנון?</label>
+          <div class="opts" data-key="style">
+            <button class="opt on">Talking head</button><button class="opt">הדגמת מוצר</button><button class="opt">לפני / אחרי</button><button class="opt">יום בחיים</button><button class="opt">עוד לא יודעים</button>
+          </div>
+        </div>
+        <div class="q">
+          <label class="ql">כמה סרטונים?</label>
+          <div class="stepper"><button type="button" id="minus" aria-label="פחות">−</button><output id="count">2</output><button type="button" id="plus" aria-label="יותר">+</button></div>
+        </div>
+        <div class="q">
+          <label class="ql">איפה הסרטון ירוץ?</label>
+          <div class="opts" data-key="usage">
+            <button class="opt on">אורגני ברשתות</button><button class="opt">מודעות ממומנות</button><button class="opt">באתר</button>
+          </div>
+        </div>
+        <div class="q">
+          <label class="ql" for="brand">שם המותג (לא חובה)</label>
+          <input class="brief-input" id="brand" placeholder="למשל: הסטודיו שלי">
+        </div>
+      </div>
+      <div class="reveal" data-delay="2">
+        <div class="letter">
+          <div class="to">היי אפרת,</div>
+          <div class="msg" id="msg"></div>
+          <div class="actions">
+            <button class="btn btn-primary btn-sm" id="copyBtn">להעתיק את ההודעה</button>
+            <a class="btn btn-ghost btn-sm" href="https://ig.me/m/afrigail" target="_blank" rel="noopener">לשלוח באינסטגרם</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-kicker hand">שאלות שחוזרות</span>
+      <h2 class="sec-title">לפני שכותבים לי.</h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq-item open">
+        <button class="faq-q">מה ההבדל בין UGC לבין אינפלואנסרית?<span class="pm">+</span></button>
+        <div class="faq-a"><div><p>אינפלואנסרית מפרסמת אצלה ומביאה את הקהל שלה. אני יוצרת את הסרטון בשבילכם, ואתם מפרסמים אותו בערוצים שלכם או משתמשים בו במודעות.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">צריך לשלוח לי את המוצר?<span class="pm">+</span></button>
+        <div class="faq-a"><div><p>כן, למוצר פיזי. אני משתמשת בו לפני הצילום כדי שהסרטון ישקף שימוש אמיתי, ולא אציג יכולות שלא בדקתי בעצמי.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">כמה זמן זה לוקח?<span class="pm">+</span></button>
+        <div class="faq-a"><div><p>[להשלים: זמן ממוצע מבריף למסירה]</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">אפשר להשתמש בסרטון במודעות ממומנות?<span class="pm">+</span></button>
+        <div class="faq-a"><div><p>כן. זכויות השימוש, הפלטפורמות ומשך הזמן מוגדרים מראש בהצעת המחיר, כדי שלא יהיו אי הבנות אחר כך.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL CTA ===================== -->
+<div class="final">
+  <div class="wrap reveal">
+    <span class="hand hand-big">יש לכם מוצר?</span>
+    <h2>בואו נצלם אותו<br>כמו שהוא באמת.</h2>
+    <p>שלחו בריף, ואחזור אליכם עם הצעה ותסריט ראשוני.</p>
+    <div class="ctas">
+      <a href="#brief" class="btn btn-primary">לבנות בריף</a>
+      <a href="https://instagram.com/afrigail" target="_blank" rel="noopener" class="btn btn-ghost">@afrigail</a>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <span>© 2026 אפרת בשרי רץ · UGC Creator</span>
+    <span class="hand">תודה שגללת עד כאן ♡</span>
+  </div>
+</footer>
+
+<!-- modal -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="סגירה">×</button>
+    <div class="modal-video" id="modalVideo"></div>
+    <div class="modal-info"><span class="cat" id="mCat"></span><h3 id="mTitle"></h3><ul id="mPoints"></ul></div>
+  </div>
+</div>
+<div class="toast" id="toast">ההודעה הועתקה ✓</div>
+
+<script>
+/* nav border on scroll */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.reveal:not(.in), .sec-head').forEach(el => io.observe(el));
+
+/* marquee: duplicate for seamless loop */
+const mq = document.getElementById('marquee'); mq.innerHTML += mq.innerHTML;
+
+/* phone slideshow */
+const slides = [...document.querySelectorAll('.slide')];
+const prog = document.getElementById('phProgress');
+prog.innerHTML = slides.map(() => '<i><b></b></i>').join('');
+const bars = [...prog.children];
+let si = 0, phoneTimer;
+function showSlide(i) {
+  si = (i + slides.length) % slides.length;
+  slides.forEach((s, k) => s.classList.toggle('active', k === si));
+  bars.forEach((b, k) => { b.className = k < si ? 'done' : ''; });
+  void bars[si].offsetWidth; bars[si].className = 'run';
+  clearTimeout(phoneTimer); phoneTimer = setTimeout(() => showSlide(si + 1), 3600);
+}
+showSlide(0);
+document.getElementById('phone').addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  showSlide(e.clientX - r.left < r.width / 2 ? si + 1 : si - 1); // RTL: tap left = next
+});
+
+/* portfolio filters */
+const cards = [...document.querySelectorAll('.card')];
+document.querySelector('.chip[data-f="all"] .count').textContent = cards.length;
+document.getElementById('filters').addEventListener('click', e => {
+  const chip = e.target.closest('.chip'); if (!chip) return;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === chip));
+  const f = chip.dataset.f;
+  cards.forEach(c => c.classList.toggle('hide', f !== 'all' && c.dataset.cat !== f));
+});
+
+/* hover-to-play + modal */
+cards.forEach(card => {
+  const media = card.querySelector('.card-media'), v = media.querySelector('video'), src = card.dataset.video;
+  if (src) v.src = src;
+  media.addEventListener('mouseenter', () => { if (src) { v.play().catch(() => {}); media.classList.add('playing'); } });
+  media.addEventListener('mouseleave', () => { if (src) { v.pause(); media.classList.remove('playing'); } });
+  media.addEventListener('click', () => openModal(card));
+});
+const modal = document.getElementById('modal'), mv = document.getElementById('modalVideo');
+function openModal(card) {
+  const src = card.dataset.video;
+  mv.className = 'modal-video ' + [...card.querySelector('.card-media').classList].filter(c => c.startsWith('bg-')).join(' ');
+  mv.innerHTML = src
+    ? `<video src="${src}" controls autoplay playsinline></video>`
+    : `<div class="placeholder">הסרטון עוד בעריכה ✂️<br>בקרוב כאן</div>`;
+  document.getElementById('mCat').textContent = card.dataset.catname;
+  document.getElementById('mTitle').textContent = card.dataset.title;
+  document.getElementById('mPoints').innerHTML = card.dataset.points.split('|').map(p => `<li>${p}</li>`).join('');
+  modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
+}
+function closeModal() { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); setTimeout(() => mv.innerHTML = '', 300); }
+document.getElementById('modalClose').onclick = closeModal;
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* hooks typewriter */
+const hooks = [
+  { t: 'סלט קצוץ לארבעה. מדדתי: [X] שניות.', why: 'מספר שאפשר לבדוק עוצר את הגלילה' },
+  { t: 'קערה של ירקות שלמים ← סלט מוכן. ככה.', why: 'התוצאה מופיעה כבר בפריים הראשון', accent: true },
+  { t: 'קניתי את זה בשביל סלט. אני משתמשת בזה כל בוקר לחביתה.', why: 'שימוש שלא ציפיתי לו = סקרנות' },
+  { t: 'כשאין לך כוח לקצוץ ירקות, אז את פשוט לא אוכלת סלט.', why: 'מי שזה קורה לה, מזהה את עצמה מיד' },
+];
+const line = document.getElementById('hookLine'), span = line.querySelector('span'), why = document.getElementById('hookWhy');
+let typeTimer, hookIdx = 0, auto;
+function typeHook(i) {
+  hookIdx = i; clearTimeout(typeTimer);
+  document.querySelectorAll('.hook-tab').forEach((b, k) => b.classList.toggle('active', k === i));
+  const h = hooks[i]; let n = 0;
+  line.classList.toggle('accent', !!h.accent); why.classList.remove('show'); span.textContent = '';
+  (function step() {
+    span.textContent = h.t.slice(0, ++n);
+    if (n < h.t.length) typeTimer = setTimeout(step, 38);
+    else { why.textContent = h.why; why.classList.add('show'); }
+  })();
+}
+document.getElementById('hookTabs').addEventListener('click', e => {
+  const b = e.target.closest('.hook-tab'); if (!b) return; clearInterval(auto); typeHook(+b.dataset.i);
+});
+new IntersectionObserver(([e], o) => {
+  if (e.isIntersecting) { typeHook(0); auto = setInterval(() => typeHook((hookIdx + 1) % hooks.length), 5200); o.disconnect(); }
+}, { threshold: .4 }).observe(document.getElementById('hooks'));
+
+/* brief builder */
+const state = { product: 'טיפוח ויופי', style: 'Talking head', usage: 'אורגני ברשתות', count: 2 };
+document.querySelectorAll('.opts').forEach(g => g.addEventListener('click', e => {
+  const o = e.target.closest('.opt'); if (!o) return;
+  g.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === o));
+  state[g.dataset.key] = o.textContent; renderMsg();
+}));
+const countEl = document.getElementById('count');
+document.getElementById('plus').onclick = () => { state.count = Math.min(10, state.count + 1); renderMsg(); };
+document.getElementById('minus').onclick = () => { state.count = Math.max(1, state.count - 1); renderMsg(); };
+const brand = document.getElementById('brand'); brand.oninput = renderMsg;
+function renderMsg() {
+  countEl.textContent = state.count;
+  const b = brand.value.trim();
+  const vids = state.count === 1 ? 'סרטון UGC אחד' : `${state.count} סרטוני UGC`;
+  const styleLine = state.style === 'עוד לא יודעים' ? 'הסגנון עוד פתוח, נשמח להמלצה.' : `בסגנון <em>${state.style}</em>.`;
+  document.getElementById('msg').innerHTML =
+`${b ? `כותבים מ<em>${b}</em>. ` : ''}מחפשים <em>${vids}</em> למוצר בתחום <em>${state.product}</em>, ${styleLine}
+הסרטונים ירוצו ב<em>${state.usage}</em>.
+אפשר לקבל הצעה?`;
+}
+renderMsg();
+const toast = document.getElementById('toast');
+document.getElementById('copyBtn').onclick = async () => {
+  const text = 'היי אפרת,\n' + document.getElementById('msg').innerText;
+  try { await navigator.clipboard.writeText(text); } catch { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+  toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1800);
+};
+
+/* faq */
+document.querySelectorAll('.faq-q').forEach(q => q.onclick = () => {
+  const item = q.parentElement, open = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!open) item.classList.add('open');
+});
+</script>
+</body>
+</html>
