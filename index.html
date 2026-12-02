@@ -10,12 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Assistant:wght@300;400;600&family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   כתב יד: אם יש לך את קובץ הפונט של Rinat Zigdon (מספר המותג),
-   שימי אותו ב- fonts/RinatZigdon.woff2 והוא יחליף אוטומטית את Amatic SC.
+   כתב יד: OH Itay Maor, ממיזם ההנצחה "אות.חיים" (ot-hayim.co.il).
+   הקובץ יושב ב-fonts/ ולא נכנס ל-git: לפי הרישיון אסור להפיץ אותו,
+   וה-repo ציבורי. Amatic SC משלים אותיות לטיניות שאין בפונט.
    ============================================================ */
 @font-face {
-  font-family: 'RinatZigdon';
-  src: url('fonts/RinatZigdon.woff2') format('woff2');
+  font-family: 'OHItayMaor';
+  src: url('fonts/OHItayMaor-Regular.woff2') format('woff2'),
+       url('fonts/OHItayMaor-Regular.woff') format('woff');
   font-display: swap;
 }
 
@@ -53,7 +55,7 @@
   --ink:   #2E241C;
   --muted: #8C7A6B;
 
-  --hand: 'RinatZigdon', 'Amatic SC', cursive;
+  --hand: 'OHItayMaor', 'Amatic SC', cursive;
   --display: 'Heebo', sans-serif;
   --body: 'Assistant', 'Heebo', sans-serif;
 
