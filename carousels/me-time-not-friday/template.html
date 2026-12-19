@@ -25,7 +25,8 @@ html,body{background:#E4DED4;font-family:'Assistant','Heebo',sans-serif;color:va
 .frame .slide{position:absolute;top:0;right:0;transform-origin:top right;opacity:0;pointer-events:none;transition:opacity .35s}
 .frame .slide.on{opacity:1}
 .controls{display:flex;align-items:center;gap:18px;font-family:'Heebo',sans-serif;color:var(--charcoal)}
-.controls button{width:40px;height:40px;border-radius:50%;border:1px solid var(--taupe);background:var(--cream);cursor:pointer;font-size:18px;color:var(--charcoal)}
+.controls button:focus-visible{outline:3px solid var(--blush-deep);outline-offset:2px}
+.controls button{-webkit-tap-highlight-color:transparent;outline:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--taupe);background:var(--cream);cursor:pointer;font-size:18px;color:var(--charcoal)}
 .dots{display:flex;gap:6px}
 .dots i{width:6px;height:6px;border-radius:3px;background:var(--taupe);transition:all .3s}
 .dots i.on{width:20px;background:var(--blush-deep)}
