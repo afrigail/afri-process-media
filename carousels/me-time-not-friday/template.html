@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הזמן שלי לא מחכה לשישי — קרוסלה @afrigail</title>
+<meta name="claude:search" content="Ten-slide Instagram carousel in Hebrew about making personal time during the week instead of waiting for Friday. Swipe through 3:4 slides in warm white, sand, charcoal and blush tones with bold Heebo headlines. Includes a comment screenshot, a weekly evenings visual and a closing checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDFAF5; --warm-white:#FAF8F3; --sand:#EDE8DF; --taupe:#BFB5A8;
+  --warm-gray:#9A948E; --charcoal:#38332E; --ink:#1C1915;
+  --blush:#F2C4B8; --blush-deep:#D98E7E; --peach:#F0A98A;
+  --clay-light:#E8D5C4; --clay:#C4967A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#E4DED4;font-family:'Assistant','Heebo',sans-serif;color:var(--ink)}
+
+/* ---------- viewer ---------- */
+.viewer{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px 12px}
+.frame{width:min(420px,92vw);aspect-ratio:3/4;position:relative;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(28,25,21,.25)}
+.track{position:absolute;inset:0}
+.frame .slide{position:absolute;top:0;right:0;transform-origin:top right;opacity:0;pointer-events:none;transition:opacity .35s}
+.frame .slide.on{opacity:1}
+.controls{display:flex;align-items:center;gap:18px;font-family:'Heebo',sans-serif;color:var(--charcoal)}
+.controls button{width:40px;height:40px;border-radius:50%;border:1px solid var(--taupe);background:var(--cream);cursor:pointer;font-size:18px;color:var(--charcoal)}
+.dots{display:flex;gap:6px}
+.dots i{width:6px;height:6px;border-radius:3px;background:var(--taupe);transition:all .3s}
+.dots i.on{width:20px;background:var(--blush-deep)}
+.hint{font-size:12px;color:var(--warm-gray);font-family:'Heebo',sans-serif}
+
+/* ---------- slide base: 1080x1440 ---------- */
+.slide{width:1080px;height:1440px;position:relative;overflow:hidden;font-family:'Assistant',sans-serif}
+.pad{position:absolute;inset:0;padding:120px 104px 120px;display:flex;flex-direction:column}
+.foot{position:absolute;bottom:64px;right:104px;left:104px;display:flex;justify-content:space-between;align-items:center;font-family:'Heebo',sans-serif;font-size:26px;letter-spacing:.06em}
+.foot .h{font-weight:700}
+.foot .n{font-weight:300;direction:ltr}
+.light{background:var(--warm-white);color:var(--charcoal)}
+.light .foot{color:var(--warm-gray)}
+.dark{background:var(--charcoal);color:var(--cream)}
+.dark .foot{color:var(--taupe)}
+.sand{background:var(--sand);color:var(--charcoal)}
+.sand .foot{color:var(--warm-gray)}
+.clay{background:var(--clay-light);color:var(--charcoal)}
+.clay .foot{color:var(--clay)}
+
+.h1{font-family:'Heebo',sans-serif;font-weight:900;line-height:1.08;letter-spacing:-.01em}
+.body{font-family:'Assistant',sans-serif;font-weight:400;font-size:46px;line-height:1.5}
+.body strong{font-weight:700}
+.accent{color:var(--blush-deep)}
+.eyebrow{font-family:'Heebo',sans-serif;font-weight:700;font-size:26px;letter-spacing:.18em;color:var(--blush-deep)}
+.rule{width:96px;height:6px;background:var(--blush-deep);border-radius:3px}
+
+/* ---------- 01 cover ---------- */
+.s1 .circle{position:absolute;width:760px;height:760px;border-radius:50%;background:var(--blush-deep);opacity:.14;left:-300px;bottom:-260px}
+.s1 .circle2{position:absolute;width:300px;height:300px;border-radius:50%;border:4px solid var(--blush);opacity:.5;left:120px;top:150px}
+.s1 .pad{justify-content:center;gap:64px}
+.s1 .lead{font-family:'Assistant',sans-serif;font-weight:300;font-size:52px;line-height:1.45;color:var(--sand)}
+.s1 .lead b{font-weight:600;color:var(--cream)}
+.s1 .h1{font-size:118px;color:var(--cream)}
+.s1 .h1 .accent{color:var(--blush)}
+.s1 .tag{display:inline-block;font-family:'Heebo',sans-serif;font-weight:700;font-size:28px;letter-spacing:.16em;color:var(--charcoal);background:var(--blush);padding:14px 28px;border-radius:40px;align-self:flex-start}
+
+/* ---------- 02 screenshot ---------- */
+.s2 .pad{gap:56px;justify-content:center}
+.s2 .shot{border-radius:28px;overflow:hidden;box-shadow:0 18px 50px rgba(28,25,21,.22);transform:rotate(-1.2deg);border:10px solid #fff}
+.s2 .shot img{display:block;width:100%}
+.s2 .body{font-size:48px}
+.s2 .big{font-family:'Heebo',sans-serif;font-weight:900;font-size:76px;line-height:1.12;color:var(--charcoal)}
+.s2 .big .accent{color:var(--blush-deep)}
+
+/* ---------- 03 shifts ---------- */
+.s3 .pad{gap:56px}
+.s3 .h1{font-size:96px}
+.s3 .shifts{display:flex;flex-direction:column;gap:28px;margin-top:20px}
+.s3 .shift{border-radius:28px;padding:48px 52px;display:flex;flex-direction:column;gap:14px}
+.s3 .shift .k{font-family:'Heebo',sans-serif;font-weight:700;font-size:26px;letter-spacing:.14em}
+.s3 .shift .v{font-family:'Heebo',sans-serif;font-weight:900;font-size:58px;line-height:1.15}
+.s3 .a{background:var(--blush);color:var(--ink)}
+.s3 .b{background:var(--charcoal);color:var(--cream)}
+.s3 .b .k{color:var(--blush)}
+.s3 .body{margin-top:auto;margin-bottom:90px}
+.s3 .minus{color:var(--warm-gray)}
+
+/* ---------- 04 choice ---------- */
+.s4 .pad{justify-content:center;gap:60px}
+.s4 .h1{font-size:180px;color:var(--cream)}
+.s4 .h1 .accent{color:var(--blush)}
+.s4 .body{color:var(--sand)}
+.s4 .body strong{color:var(--cream)}
+.s4 .quote{border-right:8px solid var(--blush-deep);padding-right:40px;font-family:'Heebo',sans-serif;font-weight:700;font-size:56px;line-height:1.3;color:var(--cream)}
+.s4 .bar{position:absolute;top:0;left:0;width:22px;height:100%;background:var(--blush-deep)}
+
+/* ---------- 05 calendar ---------- */
+.s5 .pad{gap:52px}
+.s5 .h1{font-size:92px}
+.s5 .chips{display:flex;flex-direction:column;gap:22px}
+.s5 .chip{display:flex;align-items:center;gap:30px;background:#fff;border-radius:24px;padding:32px 40px;font-family:'Heebo',sans-serif;font-weight:700;font-size:54px;color:var(--charcoal);box-shadow:0 4px 14px rgba(28,25,21,.05)}
+.s5 .chip i{width:28px;height:28px;border-radius:50%;flex-shrink:0}
+.s5 .body{margin-top:auto;margin-bottom:90px}
+
+/* ---------- 06 evenings ---------- */
+.s6 .pad{gap:40px}
+.s6 .num{font-family:'Heebo',sans-serif;font-weight:900;font-size:330px;line-height:.9;color:var(--charcoal);direction:ltr;text-align:right;letter-spacing:-.03em}
+.s6 .num span{color:var(--blush-deep)}
+.s6 .numlbl{font-family:'Heebo',sans-serif;font-weight:900;font-size:70px;line-height:1.1}
+.s6 .body{margin-top:auto;margin-bottom:90px}
+.s6 .week{display:flex;gap:14px;direction:rtl}
+.s6 .week div{flex:1;height:120px;border-radius:18px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;font-family:'Heebo',sans-serif;font-weight:700;font-size:30px}
+.s6 .free{background:var(--charcoal);color:var(--blush)}
+.s6 .busy{background:rgba(255,255,255,.55);color:var(--clay)}
+.s6 .big{font-size:76px;font-family:'Heebo',sans-serif;font-weight:900;color:var(--blush-deep)}
+
+/* ---------- 07 list ---------- */
+.s7 .pad{gap:50px}
+.s7 .h1{font-size:92px}
+.s7 .items{display:flex;flex-direction:column;gap:0;flex:1;justify-content:center;margin-bottom:120px}
+.s7 .item{display:flex;gap:36px;align-items:flex-start;padding:38px 0;border-bottom:2px solid var(--sand)}
+.s7 .item:last-child{border-bottom:none}
+.s7 .ix{font-family:'Heebo',sans-serif;font-weight:900;font-size:52px;color:var(--blush-deep);min-width:80px;direction:ltr;text-align:right}
+.s7 .it{font-family:'Heebo',sans-serif;font-weight:700;font-size:62px;line-height:1.25}
+.s7 .it small{display:block;font-family:'Assistant',sans-serif;font-weight:400;font-size:38px;color:var(--warm-gray);margin-top:8px}
+
+/* ---------- 08 couple ---------- */
+.s8 .pad{gap:60px;justify-content:center}
+.s8 .card{border-radius:32px;padding:56px 52px;display:flex;flex-direction:column;gap:18px}
+.s8 .c1{background:rgba(253,250,245,.08);border:2px solid rgba(242,196,184,.35)}
+.s8 .c2{background:var(--blush);color:var(--ink)}
+.s8 .k{font-family:'Heebo',sans-serif;font-weight:700;font-size:28px;letter-spacing:.16em}
+.s8 .c1 .k{color:var(--blush)}
+.s8 .c2 .k{color:var(--charcoal)}
+.s8 .v{font-family:'Heebo',sans-serif;font-weight:900;font-size:68px;line-height:1.12}
+.s8 .c1 .v{color:var(--cream)}
+.s8 .noscreen{display:inline-flex;align-items:center;gap:14px;font-family:'Heebo',sans-serif;font-weight:700;font-size:32px;background:var(--charcoal);color:var(--blush);padding:12px 26px;border-radius:40px;align-self:flex-start;margin-top:10px}
+
+/* ---------- 09 coffee ---------- */
+.s9 .pad{gap:56px}
+.s9 .h1{font-size:104px}
+.s9 .mug{position:absolute;left:90px;top:120px;width:250px;height:250px;border-radius:50%;background:var(--blush);opacity:.8}
+.s9 .mug2{position:absolute;left:210px;top:250px;width:170px;height:170px;border-radius:50%;background:var(--clay-light)}
+.s9 .row{display:flex;flex-direction:column;gap:30px}
+.s9 .line{background:var(--cream);border-radius:24px;padding:40px 44px;border-right:10px solid var(--blush-deep)}
+.s9 .line .t{font-family:'Heebo',sans-serif;font-weight:900;font-size:62px;line-height:1.15;margin-bottom:10px}
+.s9 .line .d{font-size:44px;line-height:1.45;color:var(--charcoal)}
+.s9 .line.alt{border-right-color:var(--taupe)}
+.s9 .admit{font-family:'Heebo',sans-serif;font-weight:700;font-size:30px;letter-spacing:.06em;color:var(--blush-deep);margin-top:8px}
+
+/* ---------- 10 summary ---------- */
+.s10 .pad{gap:40px;padding-top:100px}
+.s10 .h1{font-size:82px}
+.s10 ul{list-style:none;display:flex;flex-direction:column;gap:20px}
+.s10 li{display:flex;gap:26px;align-items:center;font-family:'Heebo',sans-serif;font-weight:400;font-size:42px;line-height:1.25;color:var(--charcoal)}
+.s10 li i{width:46px;height:46px;border-radius:50%;background:var(--blush);flex-shrink:0;position:relative}
+.s10 li i::after{content:'';position:absolute;width:12px;height:22px;border:solid var(--charcoal);border-width:0 5px 5px 0;transform:rotate(45deg);top:7px;right:16px}
+.s10 .save{margin-top:auto;margin-bottom:84px;background:var(--charcoal);color:var(--cream);border-radius:28px;padding:40px 48px;display:flex;align-items:center;gap:32px;font-family:'Heebo',sans-serif;font-weight:700;font-size:44px;line-height:1.25}
+.s10 .save svg{flex-shrink:0}
+
+/* ---------- export mode ---------- */
+body.export{background:none}
+body.export .viewer{display:block;padding:0;min-height:0}
+body.export .frame{width:1080px;height:1440px;border-radius:0;box-shadow:none;aspect-ratio:auto}
+body.export .controls,body.export .hint{display:none}
+body.export .frame .slide{transform:none!important;transition:none}
+</style>
+</head>
+<body>
+<div class="viewer">
+<div class="frame" id="frame"><div class="track">
+
+<!-- 01 — HOOK (dark) -->
+<section class="slide dark s1">
+  <div class="circle"></div><div class="circle2"></div>
+  <div class="pad">
+    <div class="tag">זמן לעצמי</div>
+    <div class="lead">מישהי כתבה לי ש<b>שישי בבוקר</b> זה הזמן היחיד שיש לנו לעצמנו,</div>
+    <div class="h1">וזה גרם לי לעצור רגע ולהבין <span class="accent">שזה לא נכון לגביי.</span></div>
+  </div>
+  <div class="foot"><span class="h" dir="ltr">@afrigail</span><span class="n">← 01 / 10</span></div>
+</section>
+
+<!-- 02 — SCREENSHOT (light) -->
+<section class="slide light s2">
+  <div class="pad">
+    <div class="shot"><img src="__IMG__" alt="צילום מסך של התגובה"></div>
+    <div class="big">שישי שלי הוא <span class="accent">מרתון נקיונות ובישולים.</span></div>
+    <div class="body">אם הייתי מחכה לשישי בבוקר כדי שיהיה לי זמן לעצמי, <strong>פשוט לא היה לי.</strong></div>
+  </div>
+  <div class="foot"><span class="h" dir="ltr">@afrigail</span><span class="n">02 / 10</span></div>
+</section>
+
+<!-- 03 — SHIFTS (sand) -->
+<section class="slide sand s3">
+  <div class="pad">
+    <div class="eyebrow">איך זה עובד אצלנו</div>
+    <div class="h1">אנחנו מתנהלים <span class="accent">במשמרות.</span></div>
+    <div class="shifts">
+      <div class="shift a"><span class="k">המחיר</span><span class="v">פחות זמן משפחתי של כולנו יחד</span></div>
+      <div class="shift b"><span class="k">אבל</span><span class="v">כל אחד יכול להתפתח ולהשקיע זמן בעצמו – בלי להתאמץ</span></div>
+    </div>
+  </div>
+  <div class="foot"><span class="h" dir="ltr">@afrigail</span><span class="n">03 / 10</span></div>
+</section>
+
+<!-- 04 — CHOICE (dark) -->
+<section class="slide dark s4">
+  <div class="bar"></div>
+  <div class="pad">
+    <div class="h1">וזו <span class="accent">בחירה.</span></div>
+    <div class="body">הסידור הזה קיים מאז שתמר נולדה, ועבד <strong>גם כשעבדתי במשרה מלאה.</strong></div>
+    <div class="quote">עבור שני אנשים שיש להם הרבה מאוד תחומי עניין מחוץ לעבודה, זה הכרחי.</div>
+  </div>
+  <div class="foot"><span class="h" dir="ltr">@afrigail</span><span class="n">04 / 10</span></div>
+</section>
+
+<!-- 05 — CALENDAR (light) -->
+<section class="slide light s5">
+  <div class="pad">
+    <div class="eyebrow">בלוז, לא בסופ״ש</div>
+    <div class="h1">מעגנים בלוז <span class="accent">הכול:</span></div>
+    <div class="chips">
+      <div class="chip"><i style="background:var(--blush-deep)"></i>זמן לעצמי</div>
+      <div class="chip"><i style="background:var(--blush)"></i>זמן משפחתי</div>
+      <div class="chip"><i style="background:var(--clay)"></i>זמן זוגי</div>
+    </div>
+    <div class="body">לא מחכים לסופ"ש כדי לוודא שכל אלה יקרו – <strong>גורמים לזה לקרות במהלך כל השבוע.</strong></div>
+  </div>
+  <div class="foot"><span class="h" dir="ltr">@afrigail</span><span class="n">05 / 10</span></div>
+</section>
+
+<!-- 06 — EVENINGS (clay) -->
+<section class="slide clay s6">
+  <div class="pad">
+    <div class="eyebrow" style="color:var(--charcoal)">מי שמרדים אחראי על שגרת הערב</div>
+    <div class="num">3<span>–</span>4</div>
+    <div class="numlbl">ערבים פנויים בשבוע. <span class="accent">זה המון.</span></div>
+    <div class="week">
+      <div class="free"></div><div class="busy"></div><div class="free"></div><div class="busy"></div><div class="free"></div><div class="busy"></div><div class="free"></div>
+    </div>
+    <div class="body">ביום שאני לא מרדימה, <strong>אני פנויה משש בערב בערך.</strong> ככה יש לי לסירוגין 3–4 ערבים פנויים בשבוע.</div>
+  </div>
+  <div class="foot"><span class="h" dir="ltr">@afrigail</span><span class="n">06 / 10</span></div>
+</section>
+
+<!-- 07 — WHAT GOES IN (light) -->
+<section class="slide light s7">
+  <div class="pad">
+    <div class="eyebrow">מה נכנס לערבים האלה</div>
+    <div class="h1">בתוך הזמן הזה <span class="accent">נכנסים:</span></div>
+    <div class="items">
+      <div class="item"><span class="ix">01</span><div class="it">אימונים<small>פעמיים־שלוש בשבוע, קבוע בלוז</small></div></div>
+      <div class="item"><span class="ix">02</span><div class="it">ערב עם חברה</div></div>
+      <div class="item"><span class="ix">03</span><div class="it">או סתם ערב<small>שבו אני לא צריכה להרדים אף אחד</small></div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="h" dir="ltr">@afrigail</span><span class="n">07 / 10</span></div>
+</section>
+
+<!-- 08 — LEARNING + COUPLE (dark) -->
+<section class="slide dark s8">
+  <div class="pad">
+    <div class="card c1">
+      <span class="k">ערב בלי הרדמה</span>
+      <span class="v">הוא הזדמנות ללמידה ולהתפתחות אישית</span>
+    </div>
+    <div class="card c2">
+      <span class="k">וערב אחד קבוע בשבוע</span>
+      <span class="v">מוקדש לזמן זוגי</span>
+      <span class="noscreen">✕ בלי מסכים</span>
+    </div>
+  </div>
+  <div class="foot"><span class="h" dir="ltr">@afrigail</span><span class="n">08 / 10</span></div>
+</section>
+
+<!-- 09 — COFFEE + BOOK (sand) -->
+<section class="slide sand s9">
+  <div class="mug"></div><div class="mug2"></div>
+  <div class="pad">
+    <div class="eyebrow" style="margin-top:330px">ועוד שני רגעים קטנים</div>
+    <div class="row">
+      <div class="line">
+        <div class="t">בוקר של קפה וספר במרפסת.</div>
+        <div class="d">הרגל שאני צריכה לחזור אליו, מודה.</div>
+      </div>
+      <div class="line alt">
+        <div class="t">וכמה עמודים לפני השינה, כל יום,</div>
+        <div class="d">גם בימים העמוסים.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="h" dir="ltr">@afrigail</span><span class="n">09 / 10</span></div>
+</section>
+
+<!-- 10 — SUMMARY (light) -->
+<section class="slide light s10">
+  <div class="pad">
+    <div class="h1">הזמן שלי לעצמי <span class="accent">לא מחכה לשישי:</span></div>
+    <ul>
+      <li><i></i>משמרות וחלוקת זמן ברורה</li>
+      <li><i></i>זמן משפחתי וזוגי מיועד בלוז</li>
+      <li><i></i>שלושה־ארבעה ערבים פנויים בשבוע</li>
+      <li><i></i>אימונים פעמיים־שלוש בשבוע</li>
+      <li><i></i>ערב עם חברה וערבי למידה</li>
+      <li><i></i>ערב זוגי בלי מסכים</li>
+      <li><i></i>קפה וספר, כמה עמודים לפני השינה</li>
+    </ul>
+    <div class="save">
+      <svg width="56" height="68" viewBox="0 0 28 34"><path d="M3 2h22v30l-11-8-11 8z" fill="none" stroke="#F2C4B8" stroke-width="3" stroke-linejoin="round"/></svg>
+      <span>שמרי לשבוע שאין לך רגע לעצמך</span>
+    </div>
+  </div>
+  <div class="foot"><span class="h" dir="ltr">@afrigail</span><span class="n">10 / 10</span></div>
+</section>
+
+</div></div>
+<div class="controls">
+  <button id="prev" aria-label="הקודם">→</button>
+  <div class="dots" id="dots"></div>
+  <button id="next" aria-label="הבא">←</button>
+</div>
+<div class="hint">1080×1440 · 10 שקפים · חיצים במקלדת או החלקה</div>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.frame .slide')];
+const frame=document.getElementById('frame'),dots=document.getElementById('dots');
+const params=new URLSearchParams(location.search);
+let cur=0;
+slides.forEach((_,i)=>{const d=document.createElement('i');d.onclick=()=>go(i);dots.appendChild(d)});
+function fit(){if(document.body.classList.contains('export'))return;const s=frame.clientWidth/1080;slides.forEach(el=>el.style.transform=`scale(${s})`)}
+function go(i){cur=(i+slides.length)%slides.length;slides.forEach((el,j)=>el.classList.toggle('on',j===cur));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur))}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur+1);if(e.key==='ArrowRight')go(cur-1)});
+let sx=0;frame.addEventListener('touchstart',e=>sx=e.touches[0].clientX);
+frame.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(d>0?cur+1:cur-1)});
+if(params.has('export')){document.body.classList.add('export');go(+params.get('export'))}else go(0);
+window.addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
